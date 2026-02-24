@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexCall | P2P Video Communication</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Mono:wght@700&display=swap"
+        rel="stylesheet">
+    <link rel="manifest" href="manifest.json">
+    <script src="https://unpkg.com/peerjs@1.4.7/dist/peerjs.min.js"></script>
+</head>
+
+<body>
+    <div class="blob"></div>
+    <div class="blob blob-2"></div>
+
+    <main class="app-container">
+        <!-- Sidebar Controls -->
+        <div class="panel brand">
+            <div id="connection-badge"
+                style="display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 0.7rem; font-weight: 800; margin-bottom: 20px; background: #ff4757;">
+                LOCAL MODE</div>
+            <h1>NEX<span>CALL</span></h1>
+            <p>Direct peer-to-peer communication without mobile numbers. Secure. Encrypted.</p>
+
+            <div class="id-section">
+                <span class="id-label">YOUR UNIQUE ID</span>
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+                    <div id="my-id">Generating...</div>
+                    <button id="copy-btn" class="btn"
+                        style="padding: 5px 10px; font-size: 0.7rem; background: rgba(0,242,255,0.1); border: 1px solid var(--accent-neon); color: var(--accent-neon);">COPY</button>
+                </div>
+                <button id="share-btn" class="btn btn-primary"
+                    style="width: 100%; padding: 10px; font-size: 0.8rem; background: #25D366; box-shadow: none;">
+                    SHARE ON WHATSAPP 📱
+                </button>
+            </div>
+
+            <div class="call-controls">
+                <input type="text" id="remote-id" placeholder="Enter Friend's ID">
+                <button id="call-btn" class="btn btn-primary">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path
+                            d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                        </path>
+                    </svg>
+                    START CALL
+                </button>
+                <button id="end-btn" class="btn btn-danger hidden" style="display: none;">
+                    END CALL
+                </button>
+                <div id="status">Ready to connect...</div>
+            </div>
+        </div>
+
+        <!-- Video Grid -->
+        <div class="panel video-grid">
+            <div class="video-wrapper remote">
+                <video id="remote-video" autoplay playsinline></video>
+                <div class="video-tag">REMOTE USER</div>
+            </div>
+
+            <div class="video-wrapper local" style="height: 180px;">
+                <video id="local-video" autoplay muted playsinline></video>
+                <div class="video-tag">YOU (LOCAL)</div>
+            </div>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
